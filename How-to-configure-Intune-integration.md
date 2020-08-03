@@ -1,4 +1,4 @@
-## Register app to use Graph API
+## Register a new app to use Graph API
 
 
 To register an app to use Graph API:

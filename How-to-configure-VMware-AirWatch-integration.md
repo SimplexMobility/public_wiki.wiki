@@ -1,72 +1,70 @@
 Create a Device Manager
 -----------------------
 
-Open your AirWatch Administration Console
-
-Go to Accounts > Administrators > List View
-
-Press Add button and then Add Admin
+Open your **AirWatch Administration Console**
+Go to **Accounts > Administrators > List View**
+Press **Add** button and then **Add Admin**
 
   
 
-![](https://www.evernote.com/shard/s507/sh/1f197d2e-92e8-4256-8c73-94cf72a00ec6/7cb69c5fab311680/res/55381f69-f6b2-42bd-a18c-cfd280a73e5e)  
+![](https://user-images.githubusercontent.com/622315/89226611-794ca480-d599-11ea-9601-b2edfe396184.png)  
 
   
 
-Fill all required fields in the Add / Edit Admin window:
+**Fill all required fields** in the **Add / Edit Admin** window:
 
   
 
-![](https://www.evernote.com/shard/s507/sh/1f197d2e-92e8-4256-8c73-94cf72a00ec6/7cb69c5fab311680/res/e881069b-48af-4627-92d1-1cae1f9d9c63)  
+![](https://user-images.githubusercontent.com/622315/89226624-7e115880-d599-11ea-961b-02a646b08186.png)  
 
   
 
-Click on the Roles tab, and select the Device Manager role. Then press Save button.
+Click on the **Roles** tab, and select the **Device Manager** role. Then press the **Save** button.
 
   
 
-![](https://www.evernote.com/shard/s507/sh/1f197d2e-92e8-4256-8c73-94cf72a00ec6/7cb69c5fab311680/res/860e05c0-3a52-419b-83f7-4a4b8ea9e1aa)  
+![](https://user-images.githubusercontent.com/622315/89226630-810c4900-d599-11ea-812d-586e88b02082.png)  
 
   
 
 Turn on REST API
 ----------------
 
-Navigate to Groups & Settings > All Settings > Advanced > API > REST API settings.
+Navigate to **Groups & Settings > All Settings > Advanced > API > REST API** settings.
 
-Select Override for Current Settings.
+Select **Override** for **Current Settings**.
 
-Select Enabled for Enable API Access.
+Select **Enabled** to **Enable API Access**.
 
-Add New Service with Admin account type if it doesn’t exist.
+Add New Service with **Admin** account type if it doesn’t exist.
 
-Copy API KEY from the API Key text box.
+Copy **API KEY** from the API Key text box.
 
-Then click Save.
-
-  
-
-![](https://www.evernote.com/shard/s507/sh/1f197d2e-92e8-4256-8c73-94cf72a00ec6/7cb69c5fab311680/res/8b7ea493-7cf0-4256-b553-439d464210f7)  
+Then click **Save**.
 
   
 
-Enter credentials on Myserve
+![](https://user-images.githubusercontent.com/622315/89226637-849fd000-d599-11ea-83c9-dee9b1cffba6.png)  
+
+  
+
+Enter credentials in MyServe
 ----------------------------
 
-Sign in to your [Myserve account](https://myserve.co/).
+Sign in to your MyServe account (https://myserve.ca or https://myserve.co).
 
-From the menu, choose Settings > MDM Configuration.
+From the menu, choose **Settings > MDM Configuration**.
 
-In the MDM Integrations block choose VMware AirWatch, and then press Add button.
-
-  
-
-![](https://www.evernote.com/shard/s507/sh/1f197d2e-92e8-4256-8c73-94cf72a00ec6/7cb69c5fab311680/res/4e1eaec8-c9f6-4a46-9134-734e8d457a83)  
+In the MDM Integrations block choose **VMware AirWatch**, and then press **Add** button.
 
   
 
-Paste API Key copied from AirWatch Management Console, enter Domain Name, Device Manager's Username and Password.
+![](https://user-images.githubusercontent.com/622315/89226643-879ac080-d599-11ea-9a83-3c1ef11abac5.png)  
 
   
 
-Press Add button, and then Synchronize button inside Manual Synchronization panel.
+Paste **API Key** copied from AirWatch Management Console, enter **Domain Name**, Device Manager's **Username** and **Password**.
+
+  
+
+Press **Add** button and then **Synchronize** button inside the **Manual Synchronization** panel.

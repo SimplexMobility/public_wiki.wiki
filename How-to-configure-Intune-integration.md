@@ -21,13 +21,13 @@ To register an app to use Graph API:
 
 * From the application blade:
     * Note the **Application (client) ID** and **Directory (tenant) ID** values.
-https://user-images.githubusercontent.com/622315/89224173-443e5300-d595-11ea-8ecc-6523ac136bc4.png
 
+![](https://user-images.githubusercontent.com/622315/89224173-443e5300-d595-11ea-8ecc-6523ac136bc4.png)
 
     * Choose **API permissions -> Add permission**.
     * Choose **Microsoft Graph > Application permissions**. Permission scopes available to your application will be shown.
 
-https://user-images.githubusercontent.com/622315/89224233-5a4c1380-d595-11ea-9f97-bdbf24075ac5.png
+![](https://user-images.githubusercontent.com/622315/89224233-5a4c1380-d595-11ea-9f97-bdbf24075ac5.png)
 
 Choose the permissions required for your app by placing a checkmark to the left of the following names: 
 
@@ -39,7 +39,7 @@ Choose the permissions required for your app by placing a checkmark to the left 
 
 When finished, press the **Add permissions** button to save you changes.
 
-Go to the **Certificates & Secrets** menu item and add new client secret. Copy it - it will be needed to setup the integration on the MyServe portal.
+Go to the **Certificates & Secrets** menu item and add a new client secret. Copy it - it will be needed to set up the integration on the MyServe portal.
 
 
 ## Setup Intune integration in the Myserve account

@@ -39,7 +39,7 @@ Choose the permissions required for your app by placing a checkmark to the left 
 
 When finished, press the **Add permissions** button to save you changes.
 
-Go to the **Certificates & Secrets** menu item and add a new client secret. Copy it - it will be needed to set up the integration on the MyServe portal.
+Go to the **Certificates & Secrets** menu item and add a new client secret. Copy secret value - it will be needed to set up the integration on the MyServe portal.
 
 
 ## Setup Intune integration in the Myserve account

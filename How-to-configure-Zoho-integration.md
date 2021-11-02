@@ -1,9 +1,3 @@
-## WARNING
-
-not work right now because implementation is not merged
-
-***
-
 ## On-Premises
 
 In the case of MDM On-Premises, the authentication should be done using the API key.

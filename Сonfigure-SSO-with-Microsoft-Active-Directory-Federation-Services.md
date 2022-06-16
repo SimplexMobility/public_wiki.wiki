@@ -53,7 +53,7 @@ Step 4. MyServe Settings
 2.  Configure all the settings
     
 
-![](https://www.evernote.com/shard/s507/sh/3feed355-959f-4765-bc80-66f49e017e49/7f28d2d24cf2be39/res/fa60b82e-34a3-43c1-8df5-881064f0429e)  
+![image](https://user-images.githubusercontent.com/264436/174086165-359c9657-60fa-4330-99ed-67ae796c66ad.png) 
 
 Step 5. ADFS Relying Party Configuration
 ----------------------------------------

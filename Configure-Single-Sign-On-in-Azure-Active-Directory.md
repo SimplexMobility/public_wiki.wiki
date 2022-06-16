@@ -59,8 +59,6 @@ Note **Thumbprint, Login URL, Azure AD Identifier**, download **Certificate (Bas
 
 Go to your MyServe account at myserve.co or myserve.ca and open **Settings > SSO SAML** page.
 
-![](https://user-images.githubusercontent.com/622315/89226041-7bfaca00-d598-11ea-8c84-45c9204a1124.png)  
-
 Click **Add Configuration** > **Blank Configuration** link to create new blank configuration.
 
 Fill in all the fields:

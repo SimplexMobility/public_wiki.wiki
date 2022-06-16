@@ -57,23 +57,26 @@ Note **Thumbprint, Login URL, Azure AD Identifier**, download **Certificate (Bas
 ## 4\. Configure MyServe to use Azure Active Directory
 
 
-Go to your MyServe account at myserve.co or myserve.ca and open **Settings > Integrations** page.
+Go to your MyServe account at myserve.co or myserve.ca and open **Settings > SSO SAML** page.
 
 ![](https://user-images.githubusercontent.com/622315/89226041-7bfaca00-d598-11ea-8c84-45c9204a1124.png)  
 
-Click **Single Sign-On (SAML)** link to open the SAML integration settings page.
+Click **Add Configuration** > **Blank Configuration** link to create new blank configuration.
 
 Fill in all the fields:
 
-*   **Identifier** with **Identifier (Entity ID)** you got from the step 3.1.
-*   **Issuer URL (metadata)** with **Azure AD Identifier** you got from the step 3.3.
-*   **SAML 2.0 HTTP Endpoint** with **Login URL** you got from the step 3.3.
-*   **X.509 Certificate** with the plain content of the certificate file downloaded from step 3.3. To get the content of the file open it in any text editor and copy-paste the entire text to the input.
-*   **Fingerprint (SHA-1)** with **Thumbprint** you got from the step 3.3.
+*   **SP Entity ID** with **Identifier (Entity ID)** you got from the step 3.1.
+*   **IdP Entity ID** with **Azure AD Identifier** you got from the step 3.3.
+*   **IdP Endpoint URL** with **Login URL** you got from the step 3.3.
+*   **IdP Certificate's Fingerprint** with **Thumbprint** you got from the step 3.3. If you don't have **Thumbprint** you have to set **IdP Certificate** under **Advanced** section with the plain content of the certificate file downloaded from step 3.3. To get the content of the file open it in any text editor and copy-paste the entire text to the input.
 
-Note **Consume URL** and use it as a **Reply URL** needed at step 3.1.
+Note **Consume URL** under **Config Links** use it as a **Reply URL** needed at step 3.1.
 
-Click **Update Saml** button to save settings.
+Click **Save** button to save settings.
+
+![image](https://user-images.githubusercontent.com/264436/174075649-9d2445cd-0cb8-4cd3-b95e-fc7efd82b292.png)
+
+Make sure that **Enable SSO** option is checked off, if it's not you need to enable it and click **Save**.
 
 ## 5\. Test single sign-on
 
@@ -94,6 +97,6 @@ If you see any error, then please check out the **Resolving errors** section on 
 
 Go to your MyServe account at https://myserve.ca or https://myserve.co and open **Settings > Integrations** page.
 
-Click **Single Sign-On (SAML)** link to open the SAML integration settings page.
+Click on **edit** button for your configuration to open it.
 
-Get **Init URL** from the bottom of the page. Open it in the new incognito tab of your browser. You will be redirected to the SSO login page.
+Get **Init URL** under **Config Links** section from the bottom of the page. Open it in the new incognito tab of your browser. You will be redirected to the SSO login page.

@@ -48,9 +48,7 @@ Step 3. Token-Signing certificate
 Step 4. MyServe Settings
 ------------------------
 
-1.  Log in into your MyServe account and go to the SSO settings via this link: 
-    
-    [https://myserve.ca/customer/10128/settings/integration\_settings/new?type=saml](https://myserve.ca/customer/10128/settings/integration_settings/new?type=saml)
+1.  Log in into your MyServe account and go to **Settings** > **SAML SSO**: 
     
 2.  Configure all the settings
     

@@ -54,9 +54,9 @@ Click Add Configuration > Blank Configuration link to create new blank configura
 
 Fill in all the fields:
 
-**IdP Entity ID** with **Federation Service Identifier**.
-**IdP Endpoint URL** with **Login URL**.
-**IdP** Certificate's Fingerprint with **Thumbprint** you got from the step 3.
+*   **IdP Entity ID** with **Federation Service Identifier**.
+*   **IdP Endpoint URL** with **Login URL**.
+*   **IdP** Certificate's Fingerprint with **Thumbprint** you got from the step 3.
    
 
 ![image](https://user-images.githubusercontent.com/264436/174086165-359c9657-60fa-4330-99ed-67ae796c66ad.png) 

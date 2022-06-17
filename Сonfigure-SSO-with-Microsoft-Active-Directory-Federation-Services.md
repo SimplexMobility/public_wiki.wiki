@@ -147,4 +147,4 @@ Step 6. Creating Claims Rules
 *   Step 7. Logging
     
 
-Go to your SSO login page: [https://riocan.myserve.ca/sso/saml/init](https://riocan.myserve.ca/sso/saml/init) and enter your credentials.
+Go to your SSO login page: https://YOUR-SUBDOMAIN.myserve.ca/sso/saml/init and enter your credentials.

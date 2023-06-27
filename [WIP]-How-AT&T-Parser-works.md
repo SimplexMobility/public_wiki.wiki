@@ -40,3 +40,9 @@ last_page: n
 parser: 'Att::Pdf'
 ```
 
+
+ATT parser has two versions
+- V1
+- V2 
+
+Each version provides us multiple methods to extract data from bill 

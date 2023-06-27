@@ -13,3 +13,30 @@
 * The _parseable? method checks if a given input file can be parsed by this AT&T parser based on a file identifier.
 
 * The read_account method is responsible for extracting account information from a row of data in the bill file.
+
+
+# Parse a pdf 
+1. Parsing a single file 
+To parse a single file we have a class `BillParser::ProcessIO`
+```
+process = BillParser::ProcessIO.new(<path_to_pdf_file>, options)
+
+# There are there possible outcomes defined for above parsing process
+# succeeded failed unparseable_file
+# check parsing status
+
+process.outcome?(:succeeded)
+
+# output
+process.output
+
+```
+
+Available options
+
+```
+start_page: n
+last_page: n
+parser: 'Att::Pdf'
+```
+

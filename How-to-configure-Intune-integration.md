@@ -1,3 +1,10 @@
+**Please use official documentation**
+https://learn.microsoft.com/en-us/graph/auth-register-app-v2
+
+
+**Documentation below is outdated**
+
+--------
 ## Register a new app to use Graph API
 
 

@@ -3,7 +3,7 @@ Workspace ONE UEM integration
 
 MyServe connects to Workspace ONE UEM to read your device inventory and to run device actions such as lock, wipe and send message.
 
-This guide covers both **Workspace ONE UEM SaaS** (Omnissa cloud) and **on premises** deployments. The steps are the same for both. The only difference is the address you enter in step 3.
+This guide covers both **Workspace ONE UEM SaaS** (Omnissa cloud) and **on premises** deployments. The steps below are the same for both. The one thing that differs is the address you enter in step 3.
 
 A note on naming. The product was called AirWatch, then VMware Workspace ONE UEM, and is now owned by Omnissa. MyServe still labels the integration **VMware AirWatch**. It is the same product and the same API, so choose that option regardless of which version you run.
 
@@ -68,7 +68,7 @@ This is the step most often missed, and getting it wrong is the most common reas
 
 MyServe needs the API address. If you enter the console address instead, every request fails.
 
-To find it, go to **Groups & Settings > All Settings > System > Advanced > Site URLs** and look for the **REST API URL** field.
+To find it, go to **Groups & Settings > All Settings > System > Advanced > Site URLs**, where your environment's API server address is listed.
 
 **On premises**, use the hostname your administrator provides for API access. It may not match your console hostname, particularly if your organisation puts a gateway in front of Workspace ONE UEM.
 
@@ -101,7 +101,9 @@ Step 5: Confirm it worked
 
 The **Manual Synchronization** panel shows the result of the last synchronization.
 
-If it succeeded, your devices start receiving MDM data within a few minutes. You can check any device by opening its detail page and looking at the MDM tab.
+If it succeeded, your devices start receiving MDM data as the synchronization progresses. You can check any device by opening its detail page and looking at the MDM tab. A small fleet fills in quickly. A large one is processed device by device and can take a few hours to complete, so it is normal to see some devices with data and others without while it runs.
+
+After the first synchronization, MyServe refreshes the data automatically once a day.
 
 If it failed, see the table below.
 
@@ -119,6 +121,6 @@ Troubleshooting
 Notes
 -----
 
-**Authentication.** MyServe authenticates with a username, a password and an API key. Omnissa also offers OAuth 2.0 for SaaS tenants and presents it as the preferred method. MyServe does not support OAuth 2.0 yet. If your security policy requires OAuth 2.0, or if you plan to disable Basic authentication for the REST API, please contact DMI first so we can plan for it.
+**Authentication.** MyServe authenticates to Workspace ONE UEM with a username, a password and an API key. Omnissa also offers OAuth 2.0 for SaaS tenants and presents it as the preferred method. **This integration does not currently support OAuth 2.0.** If your security policy requires OAuth 2.0, or if you plan to disable Basic authentication for the REST API, please contact DMI first so we can plan for it.
 
-**Screenshots.** The images in this guide were captured on an earlier version of the console, so some screens look different today. The menu paths written in the text are current.
+**Console layout.** Menu names and paths have changed across Workspace ONE UEM versions, and the screenshots in this guide were captured on an earlier one, so some screens look different today. If a path in this guide does not match what you see, your own environment's API explorer at `https://[your-api-server]/api/help` is authoritative for your version. Tell your DMI contact if you find something out of date here and we will correct it.

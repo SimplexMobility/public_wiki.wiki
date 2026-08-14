@@ -1,70 +1,124 @@
-Create a Device Manager
------------------------
+Workspace ONE UEM integration
+=============================
 
-Open your **AirWatch Administration Console**
-Go to **Accounts > Administrators > List View**
-Press **Add** button and then **Add Admin**
+MyServe connects to Workspace ONE UEM to read your device inventory and to run device actions such as lock, wipe and send message.
 
-  
+This guide covers both **Workspace ONE UEM SaaS** (Omnissa cloud) and **on premises** deployments. The steps are the same for both. The only difference is the address you enter in step 3.
 
-![](https://user-images.githubusercontent.com/622315/89226611-794ca480-d599-11ea-9601-b2edfe396184.png)  
+A note on naming. The product was called AirWatch, then VMware Workspace ONE UEM, and is now owned by Omnissa. MyServe still labels the integration **VMware AirWatch**. It is the same product and the same API, so choose that option regardless of which version you run.
 
-  
-
-**Fill all required fields** in the **Add / Edit Admin** window:
-
-  
-
-![](https://user-images.githubusercontent.com/622315/89226624-7e115880-d599-11ea-961b-02a646b08186.png)  
-
-  
-
-Click on the **Roles** tab, and select the **Device Manager** role. Then press the **Save** button.
-
-  
-
-![](https://user-images.githubusercontent.com/622315/89226630-810c4900-d599-11ea-812d-586e88b02082.png)  
-
-  
-
-Turn on REST API
+Before you start
 ----------------
 
-Navigate to **Groups & Settings > All Settings > Advanced > API > REST API** settings.
+You need an administrator account in your Workspace ONE UEM console with permission to create administrators and to enable the REST API.
+
+Step 1: Create an administrator account for MyServe
+--------------------------------------------------
+
+Open your **Workspace ONE UEM Console**.
+
+Go to **Accounts > Administrators > List View**.
+
+Press the **Add** button and then **Add Admin**.
+
+![](https://user-images.githubusercontent.com/622315/89226611-794ca480-d599-11ea-9601-b2edfe396184.png)
+
+**Fill all required fields** in the **Add / Edit Admin** window:
+
+![](https://user-images.githubusercontent.com/622315/89226624-7e115880-d599-11ea-961b-02a646b08186.png)
+
+Click the **Roles** tab and select the **Device Manager** role. Then press **Save**.
+
+![](https://user-images.githubusercontent.com/622315/89226630-810c4900-d599-11ea-812d-586e88b02082.png)
+
+MyServe uses this account to read device information and to run the device actions you trigger from MyServe. The Device Manager role is enough. There is no need to grant anything broader.
+
+**Important: check the Organization Group.** The Organization Group assigned to this account determines which devices MyServe can see. If your devices are spread across several Organization Groups, use an account in a parent group that covers all of them. Otherwise MyServe will only see part of your fleet, and the devices in the other groups will look missing.
+
+Step 2: Enable the REST API and copy the API key
+------------------------------------------------
+
+Navigate to **Groups & Settings > All Settings > System > Advanced > API > REST API**.
 
 Select **Override** for **Current Settings**.
 
-Select **Enabled** to **Enable API Access**.
+Select **Enabled** for **Enable API Access**.
 
-Add New Service with **Admin** account type if it doesn’t exist.
+Add a new service with **Admin** account type if one does not exist.
 
-Copy **API KEY** from the API Key text box.
+Copy the value from the **API Key** text box. You will need it in step 4.
 
 Then click **Save**.
 
-  
+![](https://user-images.githubusercontent.com/622315/89226637-849fd000-d599-11ea-83c9-dee9b1cffba6.png)
 
-![](https://user-images.githubusercontent.com/622315/89226637-849fd000-d599-11ea-83c9-dee9b1cffba6.png)  
+**If you use Whitelisted Domains.** This screen lets you restrict which addresses are allowed to use the API key. If you enable that restriction, you have to add DMI's addresses to the list, otherwise MyServe will be blocked. Ask your DMI contact for the current list of addresses.
 
-  
+Step 3: Find your API server address
+------------------------------------
 
-Enter credentials in MyServe
-----------------------------
+This is the step most often missed, and getting it wrong is the most common reason the integration fails.
+
+**On SaaS, the console address and the API address are not the same.** They follow this pattern:
+
+| | Example |
+|---|---|
+| Console address, the one in your browser | `cn137.awmdm.com` |
+| **API address, the one MyServe needs** | `as137.awmdm.com` |
+
+MyServe needs the API address. If you enter the console address instead, every request fails.
+
+To find it, go to **Groups & Settings > All Settings > System > Advanced > Site URLs** and look for the **REST API URL** field.
+
+**On premises**, use the hostname your administrator provides for API access. It may not match your console hostname, particularly if your organisation puts a gateway in front of Workspace ONE UEM.
+
+Enter the address without `https://` and without a trailing slash. For example `as137.awmdm.com`.
+
+Step 4: Enter the credentials in MyServe
+----------------------------------------
 
 Sign in to your MyServe account (https://myserve.ca or https://myserve.co).
 
 From the menu, choose **Settings > MDM Configuration**.
 
-In the MDM Integrations block choose **VMware AirWatch**, and then press **Add** button.
+In the MDM Integrations block choose **VMware AirWatch**, then press the **Add** button.
 
-  
+![](https://user-images.githubusercontent.com/622315/89226643-879ac080-d599-11ea-9a83-3c1ef11abac5.png)
 
-![](https://user-images.githubusercontent.com/622315/89226643-879ac080-d599-11ea-9a83-3c1ef11abac5.png)  
+Fill in the four fields:
 
-  
+| Field | Value | From |
+|---|---|---|
+| Domain name | Your API server address, without `https://` | Step 3 |
+| Username | The administrator account username | Step 1 |
+| Password | The administrator account password | Step 1 |
+| API Key | The REST API key | Step 2 |
 
-Paste **API Key** copied from AirWatch Management Console, enter **Domain Name**, Device Manager's **Username** and **Password**.
+Press **Add**, then press **Synchronize** inside the **Manual Synchronization** panel.
 
-  
+Step 5: Confirm it worked
+-------------------------
 
-Press **Add** button and then **Synchronize** button inside the **Manual Synchronization** panel.
+The **Manual Synchronization** panel shows the result of the last synchronization.
+
+If it succeeded, your devices start receiving MDM data within a few minutes. You can check any device by opening its detail page and looking at the MDM tab.
+
+If it failed, see the table below.
+
+Troubleshooting
+---------------
+
+| What you see | Most likely cause |
+|---|---|
+| Every synchronization fails immediately | The Domain name is the console address instead of the API address. See step 3 |
+| Synchronization fails with a credentials or login error | The username or password is wrong, or the account does not have the Device Manager role. See step 1 |
+| Synchronization succeeds but only some devices appear | The account's Organization Group does not cover your whole fleet. See the note in step 1 |
+| Synchronization succeeds but devices have no phone number | MyServe matches devices by phone number. Devices without a phone number in Workspace ONE UEM cannot be matched |
+| Synchronization stopped working without any change on your side | Check whether Whitelisted Domains was enabled on the API key, or whether the API key or the account password was rotated |
+
+Notes
+-----
+
+**Authentication.** MyServe authenticates with a username, a password and an API key. Omnissa also offers OAuth 2.0 for SaaS tenants and presents it as the preferred method. MyServe does not support OAuth 2.0 yet. If your security policy requires OAuth 2.0, or if you plan to disable Basic authentication for the REST API, please contact DMI first so we can plan for it.
+
+**Screenshots.** The images in this guide were captured on an earlier version of the console, so some screens look different today. The menu paths written in the text are current.

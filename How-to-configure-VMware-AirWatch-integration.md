@@ -72,7 +72,7 @@ To find it, go to **Groups & Settings > All Settings > System > Advanced > Site 
 
 **On premises**, use the hostname your administrator provides for API access. It may not match your console hostname, particularly if your organisation puts a gateway in front of Workspace ONE UEM.
 
-Enter the address without `https://` and without a trailing slash. For example `as137.awmdm.com`.
+Enter the hostname on its own, with no `https://`, no trailing slash and no path. For example `as137.awmdm.com`, and not `as137.awmdm.com/API`. MyServe adds the API path to the address itself, so anything extra on the end makes the final address wrong and every request fails.
 
 Step 4: Enter the credentials in MyServe
 ----------------------------------------
@@ -89,7 +89,7 @@ Fill in the four fields:
 
 | Field | Value | From |
 |---|---|---|
-| Domain name | Your API server address, without `https://` | Step 3 |
+| Domain name | Your API server hostname, with no `https://` and no path | Step 3 |
 | Username | The administrator account username | Step 1 |
 | Password | The administrator account password | Step 1 |
 | API Key | The REST API key | Step 2 |
@@ -112,7 +112,7 @@ Troubleshooting
 
 | What you see | Most likely cause |
 |---|---|
-| Every synchronization fails immediately | The Domain name is the console address instead of the API address. See step 3 |
+| Every synchronization fails immediately, and the failure shows no reason | The Domain name is wrong. Either it is the console address rather than the API address, or it has something extra on the end such as `/API`. See step 3 |
 | Synchronization fails with a credentials or login error | The username or password is wrong, or the account does not have the Device Manager role. See step 1 |
 | Synchronization succeeds but only some devices appear | The account's Organization Group does not cover your whole fleet. See the note in step 1 |
 | Synchronization succeeds but devices have no phone number | MyServe matches devices by phone number. Devices without a phone number in Workspace ONE UEM cannot be matched |
